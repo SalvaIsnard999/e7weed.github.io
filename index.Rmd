@@ -14,4 +14,61 @@ output:
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-modificacion
+# Test de independencia
+
+## 1. Cargar librerías
+
+```{r}
+library(dplyr)
+library(ggplot2)
+```
+
+## 2. Cargar los datos
+
+```{r}
+tax.discoweed <- read.csv("tax.discoweed_18Dec2017_zenod.csv")
+```
+
+## 3. Seleccionar los módulos 1 y 3
+
+```{r}
+tax.discoweed.pr <- tax.discoweed %>%
+  filter(module == 1 | module == 3)
+```
+
+## 4. Planteamiento de hipótesis
+
+- H0: Las medias de la variable c son iguales en los módulos 1 y 3.
+- H1: Las medias de la variable c son diferentes en los módulos 1 y 3.
+
+## 5. Visualización de los datos
+
+```{r}
+tax.discoweed.pr %>%
+  ggplot(aes(x = factor(module), y = c, col = factor(module))) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.3, alpha = 0.4) +
+  labs(x = "Module", y = "c") +
+  theme(legend.position = "none")
+```
+
+## 6. Test estadístico
+
+```{r}
+c_module <- tax.discoweed.pr %>% pull(c)
+
+module <- tax.discoweed.pr %>% pull(module)
+
+c_by_module <- t.test(c_module ~ module)
+
+print(c_by_module)
+```
+
+## 7. Interpretación de los resultados
+
+El test t de Welch obtiene un p-valor aproximado de 0.05836.
+
+Como el p-valor es mayor que 0.05, no rechazamos la hipótesis nula.
+
+Por tanto, no existen diferencias estadísticamente significativas entre las medias de la variable c de los módulos 1 y 3.
+---
