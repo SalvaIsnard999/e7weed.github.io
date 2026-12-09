@@ -26,7 +26,7 @@ library(ggplot2)
 ## 2. Cargar los datos
 
 ```{r}
-tax.discoweed <- read.csv("tax.discoweed_18Dec2017_zenod.csv")
+tax.discoweed <- read.csv("data/tax.discoweed_18Dec2017_zenodo(2).csv")
 ```
 
 ## 3. Seleccionar los módulos 1 y 3
